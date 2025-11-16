@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>SILENT - Traductor</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container-full">
+   
+    <!-- Contenedor principal -->
+    <div class="content-wrapper">
+      <!-- Barra superior -->
+      <div class="topbar">
+        <button class="btn btn-outline-light" onclick="mostrarSeccionNotas()">Ver Notas Guardadas</button>
+        <button class="btn btn-outline-light" onclick="mostrarSeccionEditar()">Editar Configuración</button>
+        <button class="btn btn-outline-light" onclick="mostrarSeccionAccesibilidad()">Opciones de Accesibilidad</button>
+        <button class="btn btn-outline-light" onclick="mostrarSeccionFunciones()">Funciones Principales</button>
+        <button class="btn btn-outline-light" onclick="mostrarSeccionAyuda()">Ayuda</button>
+      </div>
+
+      <!-- Área principal -->
+      <div class="main">
+        <!-- Contenedor de Voz a Texto -->
+        <div id="seccion-reconocimiento" class="seccion">
+          <div id="transcriptor" class="cuadro text-white text-center d-flex flex-column justify-content-center align-items-center">
+            <div class="texto-reconocido mb-4">
+              <h5 class="mb-3">Texto reconocido:</h5>
+              <p id="textoSalida">Haz clic en el botón para empezar a hablar...</p>
+            </div>
+            <div class="botones-reconocimiento d-flex gap-2">
+              <button class="btn btn-success" onclick="iniciarReconocimiento()" id="iniciar-rec">🎤 Iniciar Reconocimiento</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contenedor de Secciones -->
+        <div id="seccion-notas" class="seccion d-none">
+          <h2>Notas Guardadas</h2>
+          <div id="listaNotas"></div>
+          <button class="btn btn-secondary mt-3" onclick="mostrarSeccionReconocimiento()">Regresar</button>
+        </div>
+
+        <div id="editar" class="seccion d-none">
+          <h4 class="text-white">Opciones de Edición</h4>
+
+          <!-- Tamaño de Texto -->
+          <div class="mb-4">
+            <h5 class="text-white">Tamaño de Texto</h5>
+            <label for="tamañoTexto" class="text-white">Selecciona el tamaño del texto:</label>
+            <select id="tamañoTexto" class="form-select w-50" onchange="ajustarTamañoTexto(this.value)">
+              <option value="12">12 px</option>
+              <option value="14">14 px</option>
+              <option value="16" selected>16 px</option>
+              <option value="18">18 px</option>
+            </select>
+          </div>
+
+          <!-- Paleta de Colores -->
+          <div class="mb-4">
+            <h5 class="text-white">Paleta de Colores</h5>
+            <input type="color" id="colorPicker" class="form-control w-25" onchange="cambiarColorInterfaz(this.value)">
+            <label for="colorPicker" class="text-white mt-2">Selecciona un color</label>
+            <button class="btn btn-secondary mt-3" onclick="restablecerConfiguracion()">Restablecer</button>
+          </div>
+
+          <!-- Modo Daltonismo -->
+          <div class="mb-4">
+            <h5 class="text-white">Modo Daltonismo</h5>
+            <div class="form-check form-switch">
+              <input class="form-check-input" type="checkbox" id="modoDaltonismo" onchange="activarModoDaltonismo(this.checked)">
+              <label class="form-check-label text-white" for="modoDaltonismo">Activar/Desactivar</label>
+            </div>
+            <button class="btn btn-secondary mt-3" onclick="mostrarSeccionFunciones()">Regresar</button>
+          </div>
+        </div>
+
+        <div id="accesibilidad" class="seccion d-none">
+          <h4 class="text-white">Ajustes de Accesibilidad</h4>
+
+          <!-- Zoom de Página -->
+          <div class="mb-4">
+            <h5 class="text-white">Zoom de Página</h5>
+            <input type="range" id="zoomSlider" min="25" max="500" value="100" step="25" oninput="ajustarZoom(this.value)">
+            <label for="zoomSlider" class="text-white mt-2">Zoom: <span id="zoomValue">100%</span></label>
+          </div>
+
+          <!-- Tipo de Voz -->
+          <div class="mb-4">
+            <h5 class="text-white">Tipo de Voz</h5>
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="tipoVoz" id="vozFemenina" value="femenina" onchange="cambiarTipoVoz('femenina')" checked>
+              <label class="form-check-label text-white" for="vozFemenina">Masculina</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="tipoVoz" id="vozMasculina" value="masculina" onchange="cambiarTipoVoz('masculina')">
+              <label class="form-check-label text-white" for="vozMasculina">Femenina</label>
+            </div>
+            <div class="form-check form-switch mt-3">
+              <input class="form-check-input" type="checkbox" id="activarVoz" onchange="activarVoz(this.checked)">
+              <label class="form-check-label text-white" for="activarVoz">Activar/Desactivar Voz</label>
+            </div>
+            <button class="btn btn-secondary mt-3" onclick="mostrarSeccionFunciones()">Regresar</button>
+          </div>
+        </div>
+
+        <div id="funciones" class="seccion d-none">
+          <h4 class="text-white">Funciones Avanzadas</h4>
+          <div class="row mt-4">
+            <!-- Botón 1: Lengua de Señas -->
+            <div class="col-6 col-md-3 mb-3">
+              <button class="btn btn-light w-100 h-100 d-flex flex-column align-items-center justify-content-center" onclick="mostrarSeccionLenguaSenas()">
+                <img src="imagenes/Lengua de senas a texto.png" alt="Lengua de Señas" class="img-fluid mb-2" style="max-height: 100px;">
+                <span>Lengua de Señas a texto</span>
+              </button>
+            </div>
+            <!-- Botón 2: Texto a lengua de señas -->
+            <div class="col-6 col-md-3 mb-3">
+              <button class="btn btn-light w-100 h-100 d-flex flex-column align-items-center justify-content-center" onclick="mostrarSeccionTextoALenguaSenas()">
+                <img src="imagenes/Texto a lengua de senas.png" alt="Texto a Lengua de Señas" class="img-fluid mb-2" style="max-height: 100px;">
+                <span>Texto a Lengua de Señas</span>
+              </button>
+            </div>
+            <!-- Botón 3: Texto Reconocido -->
+            <div class="col-6 col-md-3 mb-3">
+              <button class="btn btn-light w-100 h-100 d-flex flex-column align-items-center justify-content-center" onclick="mostrarSeccionReconocimiento()">
+                <img src="imagenes/Voz a texto .png" alt="Texto Reconocido" class="img-fluid mb-2" style="max-height: 100px;">
+                <span>Voz a texto</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+            <div id="seccion-lengua-senas" class="seccion d-none">
+            <h4 class="text-white">Lengua de Señas a Texto</h4>
+
+            <div id="transcriptor" class="cuadro text-white text-center d-flex flex-column justify-content-center align-items-center">
+
+              <div class="texto-reconocido mb-4">
+                <h5 class="mb-3">Texto reconocido:</h5>
+                <p id="textoSalidaSenas">Esperando conexión del guante...</p>
+              </div>
+
+              <div class="botones-reconocimiento d-flex gap-2 mb-4">
+                <button id="botonConectar" onclick="conectarGuante()" class="btn btn-primary">Conectar Guante</button>
+              </div>
+
+              <!-- Panel de sensores -->
+              <div id="panelSensores" class="w-100 mt-3">
+                <h5 class="text-white mb-3">Datos de los 5 sensores</h5>
+
+                <!-- Sensor 1 -->
+                <div class="sensor-box p-2 mb-2 border rounded">
+                  <h6>Sensor 1</h6>
+                  ax: <span id="s1_ax">0</span> |
+                  ay: <span id="s1_ay">0</span> |
+                  az: <span id="s1_az">0</span> |
+                  gx: <span id="s1_gx">0</span> |
+                  gy: <span id="s1_gy">0</span> |
+                  gz: <span id="s1_gz">0</span>
+                </div>
+
+                <!-- Sensor 2 -->
+                <div class="sensor-box p-2 mb-2 border rounded">
+                  <h6>Sensor 2</h6>
+                  ax: <span id="s2_ax">0</span> |
+                  ay: <span id="s2_ay">0</span> |
+                  az: <span id="s2_az">0</span> |
+                  gx: <span id="s2_gx">0</span> |
+                  gy: <span id="s2_gy">0</span> |
+                  gz: <span id="s2_gz">0</span>
+                </div>
+
+                <!-- Sensor 3 -->
+                <div class="sensor-box p-2 mb-2 border rounded">
+                  <h6>Sensor 3</h6>
+                  ax: <span id="s3_ax">0</span> |
+                  ay: <span id="s3_ay">0</span> |
+                  az: <span id="s3_az">0</span> |
+                  gx: <span id="s3_gx">0</span> |
+                  gy: <span id="s3_gy">0</span> |
+                  gz: <span id="s3_gz">0</span>
+                </div>
+
+                <!-- Sensor 4 -->
+                <div class="sensor-box p-2 mb-2 border rounded">
+                  <h6>Sensor 4</h6>
+                  ax: <span id="s4_ax">0</span> |
+                  ay: <span id="s4_ay">0</span> |
+                  az: <span id="s4_az">0</span> |
+                  gx: <span id="s4_gx">0</span> |
+                  gy: <span id="s4_gy">0</span> |
+                  gz: <span id="s4_gz">0</span>
+                </div>
+
+                <!-- Sensor 5 -->
+                <div class="sensor-box p-2 mb-2 border rounded">
+                  <h6>Sensor 5</h6>
+                  ax: <span id="s5_ax">0</span> |
+                  ay: <span id="s5_ay">0</span> |
+                  az: <span id="s5_az">0</span> |
+                  gx: <span id="s5_gx">0</span> |
+                  gy: <span id="s5_gy">0</span> |
+                  gz: <span id="s5_gz">0</span>
+                </div>
+
+              </div>
+
+            </div>
+
+            <button class="btn btn-secondary mt-3" onclick="mostrarSeccionFunciones()">Regresar</button>
+          </div>
+
+
+          <div id="seccion-texto-lengua-senas" class="seccion d-none">
+            <h4 class="text-white">Deletreo de Lengua de Señas Mexicana (LSM)</h4>
+
+            <div class="d-flex justify-content-between align-items-start">
+
+              <!-- Área de entrada de texto -->
+              <div class="w-50">
+                <h5 class="text-white" for="textoEntradaVoz">Escribe el texto:</h5>
+                <textarea id="textoEntradaVoz" class="form-control mb-3" rows="5" placeholder="Escribe aquí..."></textarea>
+              </div>
+
+              <!-- Avatar -->
+              <div id="avatarLSM" class="w-50 position-relative">
+                <h5 class="text-container text-white">Avatar</h5>
+                <model-viewer
+                  id="modeloLSM"
+                  src="/rig/Avatar.glb"
+                  camera-controls
+                  enable-zoom
+                  style="width: 600px; height: 600px;"
+                  animation-name="Idle"
+                  exposure="1"
+                  environment-image="neutral">
+                </model-viewer>
+              </div>
+
+              <!-- Botones -->
+              <div class="mt-3">
+                <button class="btn btn-secondary" onclick="mostrarSeccionFunciones()">Regresar</button>
+                <button id="botonTraducir" class="btn btn-primary">Traducir</button>
+              </div>
+
+          <!-- Librería -->
+          <script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
+
+        <div id="seccion-ayuda" class="seccion d-none">
+          <h4 class="text-white">Ayuda</h4>
+          <p class="text-white">Aquí encontrarás información sobre cómo usar las funcionalidades principales de la interfaz:</p>
+          <ul class="text-white">
+            <li><strong>Reconocimiento de Voz:</strong> En esta sección puedes convertir tu voz en texto. Haz clic en "Iniciar Reconocimiento" y comienza a hablar. El texto reconocido aparecerá automáticamente en la pantalla.</li>
+            <li><strong>Texto a Voz:</strong> Escribe en el cuadro de texto y haz clic en "Leer Texto" para que el sistema lea el contenido en voz alta. Ideal para personas con dificultades visuales o para revisar textos.</li>
+            <li><strong>Lengua de Señas a Texto:</strong> Conecta un guante inteligente para traducir movimientos en texto. Haz clic en "Conectar Guante" para iniciar la conexión y comienza a interpretar.</li>
+            <li><strong>Texto a Lengua de Señas:</strong> Escribe en el cuadro de texto y observa cómo el avatar interpreta el contenido en Lengua de Señas Mexicana (LSM). Perfecto para aprender o comunicarte con personas sordas.</li>
+            <li><strong>Notas Guardadas:</strong> Guarda automáticamente las transcripciones de voz o texto en la sección de notas. Puedes revisarlas, editarlas o eliminarlas según sea necesario.</li>
+            <li><strong>Configuración:</strong> Personaliza la interfaz ajustando el tamaño del texto y los colores. Usa el botón "Restablecer" para volver a los valores predeterminados.</li>
+            <li><strong>Accesibilidad:</strong> Ajusta configuraciones como el zoom de la página, el modo daltonismo y el tipo de voz para mejorar la experiencia según tus necesidades.</li>
+          </ul>
+          <button class="btn btn-secondary mt-3" onclick="mostrarSeccionFunciones()">Regresar</button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div id="notificacion" style="display: none; position: fixed; bottom: 20px; right: 20px; background-color: #198754; color: white; padding: 10px 20px; border-radius: 5px; box-shadow: 0 0 10px rgba(0,0,0,0.2); z-index: 9999;">
+  ✅ Acción realizada con éxito
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

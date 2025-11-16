@@ -1,0 +1,175 @@
+/* Fuente moderna */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+body {
+  background: linear-gradient(135deg, #1f1f1f, #2a2a2a);
+  font-family: 'Poppins', sans-serif;
+  color: #f1f1f1;
+  margin: 0;
+}
+
+/* Barra superior */
+.topbar {
+  display: flex;
+  align-items: center;
+  background: #121212;
+  color: white;
+  padding: 12px 20px;
+  gap: 12px;
+  border-bottom: 1px solid #333;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.5);
+}
+
+.topbar .btn {
+  border-radius: 20px;
+  padding: 8px 16px;
+  border: none;
+  background: #3a3a3a;
+  color: #fff;
+  transition: all 0.3s ease;
+}
+
+.topbar .btn:hover {
+  background: #00b894;
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+/* Contenedor principal */
+.main {
+  flex-grow: 1;
+  padding: 30px;
+}
+
+/* Cuadros */
+.cuadro, .seccion {
+  background: #2b2b2b;
+  border-radius: 16px;
+  padding: 25px;
+  margin-top: 20px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+  transition: all 0.3s ease;
+}
+
+.cuadro:hover, .seccion:hover {
+  transform: scale(1.01);
+}
+
+/* Texto reconocido */
+.texto-reconocido p {
+  font-size: 36px;
+  color: #00cec9;
+  font-weight: 600;
+  margin: 0;
+}
+
+/* Botones generales */
+button {
+  border-radius: 14px !important;
+  padding: 10px 18px !important;
+  font-weight: 500;
+  transition: all 0.25s ease;
+}
+
+button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+}
+
+/* Botón verde principal */
+.btn-success {
+  background: linear-gradient(135deg, #00b894, #00cec9);
+  border: none;
+}
+
+.btn-success:hover {
+  background: linear-gradient(135deg, #00cec9, #00b894);
+}
+
+/* Botones secundarios */
+.btn-secondary {
+  background: #636e72;
+  border: none;
+}
+
+.btn-secondary:hover {
+  background: #b2bec3;
+  color: #2d3436;
+}
+
+/* Botones de funciones */
+#funciones .btn {
+  border-radius: 16px;
+  background: #3d3d3d;
+  border: none;
+  color: #f1f1f1;
+  transition: all 0.3s ease;
+}
+
+#funciones .btn:hover {
+  background: #0984e3;
+  color: #fff;
+}
+
+/* Inputs y selects */
+textarea, select, input[type="text"], input[type="color"], input[type="range"] {
+  border-radius: 12px;
+  border: 1px solid #444;
+  padding: 10px;
+  background: #1e1e1e;
+  color: #f1f1f1;
+  transition: border 0.3s;
+}
+
+textarea:focus, select:focus, input:focus {
+  border: 1px solid #00cec9;
+  outline: none;
+}
+
+/* Encabezados */
+h1, h2, h3, h4, h5, h6 {
+  color: #ffeaa7;
+  font-weight: 600;
+}
+
+/* Avatar */
+.avatar-container {
+  background: #1e1e1e;
+  border-radius: 16px;
+  padding: auto;
+  /* box-shadow: inset 0 0 10px rgba(255,255,255,0.05); */
+}
+
+#avatarLSM {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  min-height: 300px;
+}
+
+#avatarLSM .text-container {
+  position: absolute;
+  top: 10px; /* o 50% si lo quieres en el centro exacto */
+  left: 50%;
+  transform: translateX(-50%);
+  color: white;
+  font-weight: bold;
+  z-index: 10;
+  pointer-events: none; /* para que no bloquee clics en el avatar */
+}
+
+
+#avatarLSM model-viewer {
+  width: 100%;
+  height: 100%;
+}
+
+
+/* Notificación */
+#notificacion {
+  background: #00b894 !important;
+  border-radius: 20px;
+  padding: 12px 24px;
+  font-weight: 500;
+}
